@@ -6,6 +6,14 @@ A modern, full-stack portfolio website for **Augustine Omaku**, a Microsoft-cert
 
 ---
 
+## Current Project State
+
+As of 14 July 2026, this repository contains the production portfolio frontend in `interface/` and the FastAPI service in `backend/`. The public portfolio, live-session booking flow, contact form, YouTube integration, and authenticated admin workflows are implemented. The frontend is deployed separately from the API and uses Supabase for identity and PostgreSQL data.
+
+The repository does not currently include a root-level orchestration file, so the frontend and backend are installed and run independently with the commands below.
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -35,9 +43,9 @@ A modern, full-stack portfolio website for **Augustine Omaku**, a Microsoft-cert
 ## Project Structure
 
 ```
-bros-austine-portfolio/
+augustine-omaku/
 │
-├── portfolio-refresh-pro-1/        # ── Frontend (React + Vite) ──
+├── interface/                      # ── Frontend (React + Vite) ──
 │   ├── src/
 │   │   ├── components/             # Navbar, Hero, Footer, StatsCounter, etc.
 │   │   ├── pages/                  # Home, About, YouTube, LiveSessions, Contact
@@ -110,7 +118,7 @@ API available at `http://localhost:8000` — Swagger docs at `http://localhost:8
 ### 2. Frontend
 
 ```bash
-cd portfolio-refresh-pro-1
+cd interface
 
 # Install dependencies
 npm install
@@ -145,7 +153,7 @@ IMAGEKIT_PUBLIC_KEY=your-public-key
 IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/your-id
 ```
 
-### Frontend (`portfolio-refresh-pro-1/.env`)
+### Frontend (`interface/.env`)
 
 ```env
 VITE_API_BASE_URL=http://localhost:8000
@@ -187,7 +195,7 @@ VITE_SUPABASE_ANON_KEY=your-anon-key
 
 | Service | Platform | Config |
 |---|---|---|
-| Frontend | Vercel | Framework: Vite, Build: `npm run build`, Output: `dist`, Root: `portfolio-refresh-pro-1` |
+| Frontend | Vercel | Framework: Vite, Build: `npm run build`, Output: `dist`, Root: `interface` |
 | Backend | Render | Runtime: Python 3, Start: `uvicorn app.app:app --host 0.0.0.0 --port $PORT`, Root: `backend` |
 
 ---
